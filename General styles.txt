@@ -1,0 +1,68 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #eef5f3;
+    color: #333;
+}
+
+/* Container for content */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* Row and columns layout */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.column {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Image styling */
+.image-column img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Text styling */
+.text-column h2 {
+    color: #1f8a70;
+    margin-bottom: 15px;
+}
+
+.text-column p {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Button styling */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #1f8a70;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #145f4b;
+}
+
+/* Responsive layout for small screens */
+@media screen and (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+}

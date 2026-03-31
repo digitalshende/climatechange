@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Change Impact - Developers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        body .headline {
+    text-align: center;
+    color: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* space between logo and text */
+}
+
+           .logo {
+              height: 70px;   /* Adjust size as needed */
+              width: auto;
+           }
+           
+
+        h2.header-title {
+            text-align: center;
+            color: #2e7d32; /* Deep green */
+            margin-top: 20px;
+            font-size: 2rem;
+        }
+
+        /* Navigation Bar */
+        .topnav {
+            overflow: hidden;
+            background-color: #90EE90;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .topnav a {
+            float: left;
+            display: block;
+            color: #333;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .topnav a:hover {
+            background-color: #006400;
+            color: white;
+        }
+
+        .topnav a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .topnav .icon {
+            display: none;
+        }
+
+        /* Developer Section Styles */
+        .page-container {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #444;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title::after {
+            content: '';
+            width: 60%;
+            height: 3px;
+            background: #2e7d32;
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+        }
+
+        /* Grid and Cards */
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .developer-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            width: 250px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            transition: all 0.3s ease-in-out;
+            cursor: default;
+        }
+
+        /* The Hover Effect */
+        .developer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #2e7d32;
+        }
+
+        .image-circle {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #f0f0f0;
+            transition: border-color 0.3s;
+        }
+
+        .developer-card:hover .image-circle {
+            border-color: #2e7d32;
+        }
+
+        .image-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .developer-card h3 {
+            margin: 10px 0 5px;
+            font-size: 1.1rem;
+            color: #333;
+        }
+/* ================= FOOTER ================= */
+footer {
+    background-color: #A498F0;
+    width: 100%;
+    padding: 60px 0;
+    color: #000;
+}
+
+.footer-content {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+.footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    position: relative;
+    text-transform: capitalize;
+}
+
+.footer-col h4::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    background-color: #e91e63;
+    height: 2px;
+    width: 50px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    font-size: 16px;
+    color: #000000;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+    padding-left: 8px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    font-size: 24px;
+    color: #000000;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #e91e63;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+    .row {
+        justify-content: flex-start;
+    }
+    .footer-col { 
+        flex: 0 0 45%; 
+        margin-bottom: 30px; 
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .footer-col { 
+        flex: 0 0 100%; 
+    }
+}    </style>
+</head>
+<body>
+
+<h2 class="headline">
+    <img src="image/logo.png" alt="Logo" class="logo">
+    Climate Change Impact
+</h2>
+<div class="topnav" id="myTopnav">
+     <a href="index.html" class="active">Home</a>
+     <a href="operational.html">Operational</a> 
+     <a href="financial.html">Financial</a>
+     <a href="business.html">Business</a>
+     <a href="agriculture.html">Agriculture</a>
+
+     <a href="industrial.html">Industrial</a>
+     <a href="tourism.html">Tourism</a>
+     <a href="transportation.html">Transportation</a>
+     <a href="it & services.html">IT & Services</a>
+     <a href="contact.html">Contact</a>
+     <a href="Admin.html">Admin</a>
+
+    <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+        <i class="fa fa-bars"></i>
+    </a>
+</div>
+<div id="ww_5e1ce6fc8609c" v='1.3' loc='id' a='{"t":"ticker","lang":"en","sl_lpl":1,"ids":["wl403"],"font":"Arial","sl_ics":"one_a","sl_sot":"celsius","cl_bkg":"image","cl_font":"#FFFFFF","cl_cloud":"#FFFFFF","cl_persp":"#81D4FA","cl_sun":"#FFC107","cl_moon":"#FFC107","cl_thund":"#FF5722"}'><a href="https://weatherwidget.org/" id="ww_5e1ce6fc8609c_u" target="_blank">Free weather widget for website</a></div><script async src="https://app3.weatherwidget.org/js/?id=ww_5e1ce6fc8609c"></script>
+
+
+<div class="page-container">
+    <h1 class="main-title">Climate Change Impact Project</h1>
+     <h3>Developed by </h3><br></br>
+      <h2>Maharshi Karve Mahila Mahavidyalya Satara's</h2><br></br>
+       <h3> Developer Team 2026 </h3>
+
+    <div class="team-grid">
+        <div class="developer-card">
+            <div class="image-circle">
+                <img src ="image/sakshi.jpg" alt="sakshi ghadage">
+
+            </div>
+            <h3>Miss. Sakshi Ghadage</h3>
+            
+        </div>
+
+        <div class="developer-card">
+            <div class="image-circle">
+                <img src ="image/payal.jpg" alt="payal chavan">
+
+            </div>
+            <h3>Miss. Payal Chavan</h3>
+          
+        </div>
+
+        <div class="developer-card">
+            <div class="image-circle">
+                <img src ="image/sakshi2.jpg" alt="sakshi sherkar">
+
+            </div>
+            <h3>Miss. Sakshi Sherkar</h3>
+        
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="footer-col">
+                <h4>Quick Link</h4>
+                <ul>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Get Help</h4>
+                <ul>
+                    <li><a href="financial.html">Financial</a></li>
+                    <li><a href="business.html">Business</a></li>
+                    <li><a href="tourism.html">Tourism</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get to know Us</h4>
+                <ul>
+                    <li><a href="https://climatechange2026.blogspot.com/">Blog</a></li>
+                     <li><a href="announce.html">Announcements</a></li>
+
+
+                    
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    
+                    <li><a href="Developer.html">Developer</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+           
+      body{
+          font-family: Arial, sans-serif;
+          background:#eef5f3;
+          margin:0;
+          }
+
+    /* LOGO TITLE */
+
+     .headline{
+     text-align:center;
+     color:green;
+     display:flex;
+     justify-content:center;
+     align-items:center;
+     gap:10px;
+}
+
+.logo{
+height:60px;
+}
+/* NAVBAR */
+
+.topnav{
+background:#90EE90;
+overflow:hidden;
+}
+
+.topnav a{
+float:left;
+color:white;
+text-decoration:none;
+padding:14px 16px;
+font-size:16px;
+}
+.topnav a:hover {
+    background-color: #006400;
+    color: white;
+}
+
+.topnav a.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.topnav .icon {
+    display: none;
+}
+
+/* HEADER */
+
+header{
+background:#1f8a70;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+/* CARDS */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card h3{
+color:#1f8a70;
+}
+
+
+        /* Login Page */
+        #login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        #login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #334155;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        #login-error {
+            color: #dc2626;
+            margin-top: 15px;
+            text-align: center;
+        }
+        /* Dashboard Layout (hidden initially) */
+        #dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.03);
+            padding: 30px 20px;
+        }
+        .sidebar h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sidebar h3 i {
+            color: #3b82f6;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #334155;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .sidebar a i {
+            width: 24px;
+            color: #64748b;
+        }
+        .main-content {
+            margin-left: 260px;
+            padding: 30px 40px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .logout-btn {
+            background: #ef4444;
+            width: auto;
+            padding: 10px 20px;
+        }
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            text-align: left;
+            padding: 12px 8px;
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+        }
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-completed { background: #dcfce7; color: #166534; }
+        .status-processing { background: #fef9c3; color: #854d0e; }
+        .status-failed { background: #fee2e2; color: #991b1b; }
+        /* Messages area */
+        .message-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .message-input textarea {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .message-input button {
+            width: auto;
+            padding: 12px 24px;
+        }
+        .message-list {
+            list-style: none;
+        }
+        .message-item {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .message-content {
+            flex: 1;
+        }
+        .message-time {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: auto;
+            padding: 0 8px;
+        }
+        .delete-btn:hover {
+            color: #dc2626;
+        }
+
+/* ================= FOOTER ================= */
+footer {
+    background-color: #A498F0
+;
+    padding: 15px 0;  
+    margin-top: auto;
+}
+.footer-content {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 40px;
+}
+.footer-col {
+   
+    min-width: 150px;
+    padding: 0;
+    box-sizing: border-box;
+}
+.footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 35px;
+    font-weight: 500;
+    position: relative;
+    text-transform: capitalize;
+}
+
+/* Pink Underline */
+.footer-col h4::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    background-color: #e91e63;
+    height: 2px;
+    width: 50px;
+}
+
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col ul li { margin-bottom: 10px; }
+
+.footer-col ul li a {
+    font-size: 16px;
+     color: #000000;   /* Black text */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+    padding-left: 8px;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-links a {
+    font-size: 24px; /* आयकॉन मोठा करण्यासाठी */
+    color: #000000;  /* आयकॉनचा रंग काळा */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #e91e63; /* हॉव्हर केल्यावर पिंक कलर (तुमच्या अंडरलाईन सारखा) */
+}
+
+    </style>
+</head>
+<body>
+<h2 class="headline">
+    <img src="image/logo.png" alt="Logo" class="logo">
+    Climate Change Impact
+</h2>
+<div class="topnav" id="myTopnav">
+     <a href="index.html" >Home</a>
+     <a href="operational.html">Operational</a> 
+     <a href="financial.html">Financial</a>
+     <a href="business.html">Business</a>
+     <a href="agriculture.html">Agriculture</a>
+
+     <a href="industrial.html">Industrial</a>
+     <a href="tourism.html">Tourism</a>
+     <a href="transportation.html">Transportation</a>
+     <a href="IT & Services.html">IT & Services</a>
+     <a href="contact.html">Contact</a>
+        <a href="Admin.html" class="active">Admin</a>
+
+     <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+       <i class="fa fa-bars"></i>
+     </a>
+</div>
+<div id="ww_5e1ce6fc8609c" v='1.3' loc='id' a='{"t":"ticker","lang":"en","sl_lpl":1,"ids":["wl403"],"font":"Arial","sl_ics":"one_a","sl_sot":"celsius","cl_bkg":"image","cl_font":"#FFFFFF","cl_cloud":"#FFFFFF","cl_persp":"#81D4FA","cl_sun":"#FFC107","cl_moon":"#FFC107","cl_thund":"#FF5722"}'><a href="https://weatherwidget.org/" id="ww_5e1ce6fc8609c_u" target="_blank">Free weather widget for website</a></div><script async src="https://app3.weatherwidget.org/js/?id=ww_5e1ce6fc8609c"></script>
+
+    <!-- Login Container -->
+    <div id="login-container">
+        <h2><i class="fas fa-lock" style="margin-right: 10px;"></i>Admin Login</h2>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="admin@example.com">
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+        <button id="login-btn">Login</button>
+        <div id="login-error"></div>
+    </div>
+
+    <!-- Dashboard (hidden until login) -->
+    <div id="dashboard">
+        <div class="sidebar">
+            <h3><i class="fas fa-cube"></i> Admin</h3>
+            <ul>
+                <li><a href="#" class="nav-link active" data-tab="orders"><i class="fas fa-shopping-cart"></i> Contact</a></li>
+                <li><a href="#" class="nav-link" data-tab="messages"><i class="fas fa-comment-dots"></i> Messages</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1 id="tab-title">Contact</h1>
+                <button id="logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <!-- contactTab Content -->
+            <div id="contact-tab" class="tab-content">
+                <div class="card">
+                    <h2><i class="fas fa-list"></i> Contacts</h2>
+                    <div style="overflow-x: auto;">
+                        <table id="contact-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>phone no</th>
+                                   <th>message</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contact-body">
+                                <tr><td colspan="7">Loading contact...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab Content (hidden initially) -->
+            <div id="messages-tab" class="tab-content" style="display: none;">
+                <div class="card">
+                    <h2><i class="fas fa-pen"></i> Post New Message</h2>
+                    <div class="message-input">
+                        <textarea id="new-message" placeholder="Type your message here..."></textarea>
+                        <button id="post-message-btn">Post Message</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Previous Messages</h2>
+                    <ul class="message-list" id="message-list">
+                        <li>Loading messages...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Firebase configuration (replace with your own)
+        const firebaseConfig = {
+          apiKey: "AIzaSyBrD1uFQQMO8BtNoFq0J0ur80a9_XFAOuw",
+    authDomain: "climatechange-4c00d.firebaseapp.com",
+    databaseURL: "https://climatechange-4c00d-default-rtdb.firebaseio.com",
+    projectId: "climatechange-4c00d",
+    storageBucket: "climatechange-4c00d.firebasestorage.app",
+    messagingSenderId: "282349927137",
+    appId: "1:282349927137:web:78a2c4e4d4fac7341195a0"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+// DOM elements
+const loginContainer = document.getElementById('login-container');
+const dashboard = document.getElementById('dashboard');
+const loginBtn = document.getElementById('login-btn');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const loginError = document.getElementById('login-error');
+const logoutBtn = document.getElementById('logout');
+const navLinks = document.querySelectorAll('.nav-link');
+
+// Tabs
+const contactTab = document.getElementById('contact-tab');
+const messagesTab = document.getElementById('messages-tab');
+const tabTitle = document.getElementById('tab-title');
+const contactBody = document.getElementById('contact-body'); // corrected ID
+
+const newMessage = document.getElementById('new-message');
+const postBtn = document.getElementById('post-message-btn');
+const messageList = document.getElementById('message-list');
+
+// Auth state observer
+auth.onAuthStateChanged(user => {
+    if (user) {
+        loginContainer.style.display = 'none';
+        dashboard.style.display = 'block';
+        loadcontact(); // function name match kelay
+        loadMessages();
+        setupRealtimeMessages();
+    } else {
+        loginContainer.style.display = 'block';
+        dashboard.style.display = 'none';
+    }
+});
+
+// Login
+loginBtn.addEventListener('click', () => {
+    const email = emailInput.value;
+    const password = passwordInput.value;
+    loginError.textContent = 'Processing...'; // Loading indicator
+    auth.signInWithEmailAndPassword(email, password)
+        .catch(error => {
+            loginError.textContent = error.message;
+        });
+});
+
+// Logout
+logoutBtn.addEventListener('click', () => {
+    auth.signOut();
+});
+
+// Navigation tabs
+navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const tab = link.dataset.tab;
+        
+        if (tab === 'orders' || tab === 'contact') { // dataset value check
+            contactTab.style.display = 'block';
+            messagesTab.style.display = 'none';
+            tabTitle.textContent = 'Contacts';
+        } else {
+            contactTab.style.display = 'none';
+            messagesTab.style.display = 'block';
+            tabTitle.textContent = 'Messages';
+        }
+    });
+});
+
+// Load contact from Firebase
+function loadcontact() {
+    const contactRef = db.ref('contact');
+    contactRef.on('value', snapshot => {
+        const data = snapshot.val();
+        let html = '';
+        if (!data) {
+            html = '<tr><td colspan="7">No contacts found.</td></tr>';
+        } else {
+            Object.entries(data).forEach(([id, contact]) => {
+                const date = contact.timestamp ? new Date(contact.timestamp).toLocaleString() : 'N/A';
+                const status = contact.status || 'pending';
+                const statusClass = status === 'completed' ? 'status-completed' : (status === 'processing' ? 'status-processing' : 'status-failed');
+                
+                // 'phone no' variable name space mule bracket notation vapravi lagte
+                html += `<tr>
+                    <td>${contact.name || ''}</td>
+                    <td>${contact.email || ''}</td>
+                    <td>${contact['phone no'] || contact.phone || ''}</td>
+                    <td>${contact.message || ''}</td>
+                    <td><span class="status-badge ${statusClass}">${status}</span></td>
+                    <td>${date}</td>
+                </tr>`;
+            });
+        }
+        contactBody.innerHTML = html;
+    });
+}        // Load messages initially
+        function loadMessages() {
+            const messagesRef = db.ref('messages');
+            messagesRef.contactByChild('timestamp').once('value', snapshot => {
+                renderMessages(snapshot);
+            });
+        }
+
+        // Realtime listener for messages
+        function setupRealtimeMessages() {
+            const messagesRef = db.ref('messages');
+            messagesRef.contactByChild('timestamp').on('value', snapshot => {
+                renderMessages(snapshot);
+            });
+        }
+
+        // Render messages list (most recent first)
+        function renderMessages(snapshot) {
+            const messages = snapshot.val();
+            if (!messages) {
+                messageList.innerHTML = '<li>No messages yet.</li>';
+                return;
+            }
+            let html = '';
+            // Convert to array and sort by timestamp desc
+            const messagesArray = Object.entries(messages).map(([id, msg]) => ({ id, ...msg }));
+            messagesArray.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            messagesArray.forEach(msg => {
+                const time = msg.timestamp ? new Date(msg.timestamp).toLocaleString() : '';
+                html += `
+                    <li class="message-item">
+                        <div class="message-content">
+                            <div>${msg.text}</div>
+                            <div class="message-time">${time}</div>
+                        </div>
+                        <button class="delete-btn" data-id="${msg.id}"><i class="fas fa-trash"></i></button>
+                    </li>
+                `;
+            });
+            messageList.innerHTML = html;
+
+            // Attach delete handlers
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.dataset.id;
+                    db.ref('messages').child(id).remove()
+                        .catch(err => alert('Delete failed: ' + err.message));
+                });
+            });
+        }
+
+        // Post new message
+        postBtn.addEventListener('click', () => {
+            const text = newMessage.value.trim();
+            if (!text) return;
+            const messagesRef = db.ref('messages');
+            messagesRef.push({
+                text: text,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            }).then(() => {
+                newMessage.value = '';
+            }).catch(err => alert('Post failed: ' + err.message));
+        });
+
+    </script>
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+
+            <div class="footer-col">
+                <h4>Quick Link</h4>
+                <ul>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+
+                    
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Get Help</h4>
+                <ul>
+                    <li><a href="financial.html">Financial</a></li>
+                    <li><a href="business.html">Business</a></li>
+                    <li><a href="tourism.html">Tourism</a></li>
+                </ul>
+            </div>
+             <div class="footer-col">
+                <h4>Get to Know Us</h4>
+                <ul>
+                    
+                    <li><a href="https://climatechange2026.blogspot.com/">Blog</a></li>
+                     <li><a href="announce.html">Announcements</a></li>
+
+
+                    
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    
+                    <li><a href="Developer.html">Developer</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+<script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
+
+
+</body>
+</html>

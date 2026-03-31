@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Climate Action Portal</title>
+    <style>
+        * { 
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f7f4; 
+            color: #1b4332; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+
+        .logo {
+            height: 70px;
+            width: auto;
+            margin-bottom: 10px;
+        }
+
+        .contact-container { 
+            background: #ffffff; 
+            width: 100%; 
+            max-width: 500px; 
+            padding: 40px; 
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.1);
+            border-top: 5px solid #2d6a4f;
+        }
+
+        header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+
+        h1, .headline { 
+            font-size: 1.8rem;
+            color: #1b4332;
+            margin-bottom: 8px; 
+        }
+
+        p { 
+            color: #1b4332;
+            font-size: 0.95rem; 
+        }
+
+        .input-group { margin-bottom: 20px; }
+
+        label { 
+            display: block; 
+            font-size: 0.875rem;
+            font-weight: 600; 
+            margin-bottom: 6px; 
+            color: #2d6a4f; 
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 12px;
+            border: 1px solid #b7e4c7;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #fdfdfd;
+            transition: all 0.3s ease; 
+        }
+
+        input:focus, textarea:focus { 
+            outline: none;
+            border-color: #52b788;
+            box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2); 
+        }
+
+        button { 
+            width: 100%;
+            background-color: #2d6a4f;
+            color: #ffffff; 
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 10px; /* Buttons मध्ये अंतर ठेवण्यासाठी */
+        }
+
+        button:hover { 
+            background-color: #1b4332; 
+        }
+
+        /* बटन मधील लिंक पांढरी करण्यासाठी हा महत्वाचा भाग */
+        .btn {
+            color: #ffffff;
+            text-decoration: none;
+            display: block; /* पूर्ण बटन क्लिकेबल करण्यासाठी */
+            width: 100%;
+        }
+
+        .footer-info { 
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #d8f3dc;
+            text-align: center;
+            font-size: 0.85rem; 
+            color: #52b788; 
+        }
+
+        strong { color: #1b4332; }
+    </style>
+</head>
+<body>
+
+<div class="contact-container">
+    <header>
+        <img src="image/logo.png" alt="Logo" class="logo">
+        <h2 class="headline">Climate Response Center</h2>
+        <p>Together for a greener future. Send us a message.</p>
+    </header>
+
+    <form id="contactForm">
+        <div class="input-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" required placeholder="Full Name">
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="your.email@nature.com">
+        </div>
+
+        <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <input type="number" id="phone" required placeholder="Contact Number">
+        </div>
+
+        <div class="input-group">
+            <label for="message">Observation or Inquiry</label>
+            <textarea id="message" rows="4" required placeholder="How can we help the planet today?"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit Report</button>
+        
+        <button type="button">
+            <a href="index.html" class="btn">Home</a>
+        </button>
+    </form>
+
+    <div class="footer-info">
+        Direct Email: <strong>climate343@gmail.com</strong>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+    // Firebase Config
+    const firebaseConfig = {
+        apiKey: "AIzaSyBrD1uFQQMO8BtNoFq0J0ur80a9_XFAOuw",
+        authDomain: "climatechange-4c00d.firebaseapp.com",
+        databaseURL: "https://climatechange-4c00d-default-rtdb.firebaseio.com",
+        projectId: "climatechange-4c00d",
+        storageBucket: "climatechange-4c00d.firebasestorage.app",
+        messagingSenderId: "282349927137",
+        appId: "1:282349927137:web:78a2c4e4d4fac7341195a0"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const phone = document.getElementById("phone").value;
+        const message = document.getElementById("message").value;
+
+        database.ref("contact").push({
+            name: name,
+            email: email,
+            "phone no": phone,
+            message: message,
+            status: "processing",
+            timestamp: Date.now()
+        }).then(() => {
+            alert("Report Submitted Successfully!");
+            document.getElementById("contactForm").reset();
+        }).catch((error) => {
+            alert("Error: " + error.message);
+        });
+    });
+</script>
+
+</body>
+</html>

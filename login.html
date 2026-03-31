@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Climate Impact Portal - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+font-family: Arial;
+background: linear-gradient(rgba(0,100,0,0.6), rgba(0,0,0,0.7)),
+url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+background-size: cover;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.login-box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.login-box h2{
+text-align:center;
+color:#2e7d32;
+margin-bottom:25px;
+}
+
+label{font-weight:bold;}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0 20px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+background:#2e7d32;
+color:white;
+padding:12px;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+button:hover{background:#1b5e20;}
+
+.signup-btn{background:#555;}
+.signup-btn:hover{background:#333;}
+
+.extra{
+margin-top:15px;
+font-size:14px;
+display:flex;
+justify-content:space-between;
+}
+
+a{text-decoration:none;color:#2e7d32;}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2 id="form-title">Login</h2>
+
+<form onsubmit="handleAuth(event)">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button type="submit" id="main-btn">Login</button>
+
+<button type="button" class="signup-btn" onclick="toggleMode()" id="toggle-btn">
+Create New Account
+</button>
+
+<div class="extra">
+<label><input type="checkbox"> Remember Me</label>
+<a href="#">Forgot Password?</a>
+</div>
+
+</form>
+</div>
+
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+   // Firebase configuration (replace with your own)
+        const firebaseConfig = {
+          apiKey: "AIzaSyBrD1uFQQMO8BtNoFq0J0ur80a9_XFAOuw",
+    authDomain: "climatechange-4c00d.firebaseapp.com",
+    databaseURL: "https://climatechange-4c00d-default-rtdb.firebaseio.com",
+    projectId: "climatechange-4c00d",
+    storageBucket: "climatechange-4c00d.firebasestorage.app",
+    messagingSenderId: "282349927137",
+    appId: "1:282349927137:web:78a2c4e4d4fac7341195a0"
+        };
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Auth reference
+const auth = firebase.auth();
+
+let isLoginMode = true;
+
+function toggleMode(){
+
+isLoginMode = !isLoginMode;
+
+const title=document.getElementById("form-title");
+const mainBtn=document.getElementById("main-btn");
+const toggleBtn=document.getElementById("toggle-btn");
+
+if(isLoginMode){
+title.innerText="Login";
+mainBtn.innerText="Login";
+toggleBtn.innerText="Create New Account";
+}
+else{
+title.innerText="Sign Up";
+mainBtn.innerText="Register & Save";
+toggleBtn.innerText="Back to Login";
+}
+
+}
+
+function handleAuth(event){
+
+event.preventDefault();
+
+var email=document.getElementById("email").value;
+var password=document.getElementById("password").value;
+
+if(!isLoginMode){
+
+// SIGN UP
+auth.createUserWithEmailAndPassword(email,password)
+
+.then((userCredential)=>{
+alert("Account Created Successfully!");
+toggleMode();
+})
+
+.catch((error)=>{
+alert(error.message);
+});
+
+}
+
+else{
+
+// LOGIN
+auth.signInWithEmailAndPassword(email,password)
+
+.then((userCredential)=>{
+alert("Welcome "+email);
+window.location.href="NGO.html";
+})
+
+.catch((error)=>{
+alert("Login Failed: "+error.message);
+});
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
